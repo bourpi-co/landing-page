@@ -1,80 +1,30 @@
-﻿# Bourpi Landing Page
+# Web de presentación de Bourpi
 
-Landing page estática para Bourpi - Plataforma de gestión profesional de planes de entrenamiento.
+La página de `bourpi.app`: qué es Bourpi, para quién y cómo empezar. HTML, CSS y JavaScript sin framework.
 
-##  Estructura
+| Carpeta o archivo | Qué es |
+|---|---|
+| `public/` | La página completa. Es lo único que se publica |
+| `pruebas/` | Pruebas de archivos y pruebas en un navegador real |
+| `Dockerfile`, `nginx.conf` | El servidor (puerto 3000) |
 
-```
-landing_page/
- index.html                          # Página principal
- logo_azul.png                       # Logo de Bourpi
- mujer-fitness-usando-el-telefono-movil.jpg  # Imagen hero
- Dockerfile                          # Configuración Docker
- nginx.conf                          # Configuración Nginx
- docker-compose.yml                  # Orquestación Docker
- .dockerignore                       # Archivos a ignorar en Docker
- DEPLOY.md                          # Guía de deployment
-```
-
-##  Quick Start
-
-### Local Development
-
+## Verla
 ```bash
-# Build imagen
-docker build -t bourpi-landing:latest .
-
-# Ejecutar
-docker run -d -p 8080:80 bourpi-landing:latest
-
-# Acceder
-http://localhost:8080
+npm run ver      # http://localhost:4300
 ```
 
-### Usando Docker Compose
-
+## Probarla
 ```bash
-docker-compose up -d
+npm install
+npm test                                                      # enlaces, peso, textos y marca
+CHROME_BIN=/usr/bin/brave-browser npm run test:navegador      # celular y escritorio, claro y oscuro
 ```
 
-##  Precio dinámico y CTA
+## Reglas
+- **Colores:** tinta, papel y un acento (teal). Las variables están al inicio de `public/estilo.css`.
+- **Nombre:** «Bourpi», sin tilde. La razón social es BOÚRPI S.A.S.
+- **Enlaces:** solo a `bourpi.app` y `app.bourpi.app`.
+- **Tiendas:** los botones dicen «Próximamente» y no son enlaces. Al publicar la app se cambian por las insignias oficiales.
+- **Fotos:** solo con licencia comercial y sin marcas visibles. Fuente de cada una: `docs/fuentes-de-imagenes.md`, en el repo de documentos.
 
-- La sección de precios carga planes desde:
-  `https://api.bourpi.com/v1/system-plans?enabled=true`
-- Se muestra:
-  - Nombre
-  - Máximo clientes (o "Ilimitado" cuando `maxClients >= 99999`)
-  - Estado (activo/deshabilitado)
-- CTA de cada plan apunta a: `https://app.bourpi.com/#/auth`
-- La página ofrece botón de contacto por WhatsApp en ruta:
-  `https://wa.me/521XXXXXXXXXX` (reemplazar número real).
-
-##  Características de Nginx
-
--  Compresión Gzip (reducción ~70%)
--  Cache para assets estáticos (30 días)
--  Headers de seguridad
--  Soporte para SPA routing
--  Logs de acceso y errores
--  Rechazo de archivos ocultos
-
-##  Uso en producción
-
-Ver [DEPLOY.md](DEPLOY.md) para instrucciones completas.
-
-```bash
-# SSH a VPS
-ssh user@vps-ip
-
-# Clonar repo
-git clone https://github.com/bourpico-koc/landing-page.git
-cd landing-page
-
-# Build y run
-docker build -t bourpi-landing:latest .
-docker run -d --name bourpi-landing -p 80:80 --restart always bourpi-landing:latest
-```
-
-##  Contacto
-
- 2025 Bourpi. Todos los derechos reservados.
+La página anterior quedó en la etiqueta `respaldo-landing-vieja-2026-12-29`.
